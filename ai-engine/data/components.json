@@ -1,0 +1,6 @@
+
+{
+  "LoginService": "Validates email and password",
+  "OTPService": "Generates and verifies a one-time password",
+  "ProductService": "Filters products by category"
+}

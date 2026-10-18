@@ -1,0 +1,6 @@
+
+{
+  "Test_Login": "Verify login using email and password",
+  "Test_OTP_Verification": "Verify user identity using a one-time code or OTP during login",
+  "Test_Products": "Verify product filtering by category"
+}
