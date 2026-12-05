@@ -1,0 +1,15 @@
+{
+  "login": {
+    "title": "Authenticate registered users",
+    "description": "The service shall verify a registered account's email and password before starting a one-time password challenge.",
+    "priority": "high",
+    "status": "approved"
+  },
+  "otp_v1": {
+    "title": "Issue a one-time password for login",
+    "description": "After password verification, the service shall issue a six-digit OTP that expires after 10 minutes and can be accepted once.",
+    "priority": "high",
+    "status": "approved"
+  },
+  "otp_v2_description": "After password verification, the service shall issue a six-digit OTP that expires after 5 minutes and can be accepted once."
+}

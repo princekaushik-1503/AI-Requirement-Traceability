@@ -1,0 +1,4 @@
+# Keep local Vite environment values out of Git.
+.env
+.env.*
+!.env.example

@@ -175,3 +175,4 @@ The project is being developed collaboratively, with responsibilities divided ac
 - **Ramyadeep — Frontend and Data Integration:** Proposed responsibility for the user interface and integration with the project's data layer.
 
 *The final responsibilities may be adjusted according to the team's implementation plan.*
+

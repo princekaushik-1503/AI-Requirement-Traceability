@@ -25,3 +25,8 @@ Thumbs.db
 
 # Logs
 *.log
+# Extra ignores
+.venv-1/
+venv_old/
+node_modules/
+*.zip

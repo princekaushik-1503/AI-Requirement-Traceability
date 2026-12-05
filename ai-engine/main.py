@@ -1,4 +1,3 @@
-
 import json
 from impact.code_parser import extract_code_components
 from pathlib import Path
@@ -19,19 +18,32 @@ def load_json(filename):
         return json.load(file)
 
 
-def analyze_requirement_change(old_requirement, new_requirement):
+def analyze_requirement_change(
+    old_requirement,
+    new_requirement,
+    code_components=None,
+    test_cases=None,
+):
+    """Analyze a requirement change.
+
+    code_components: {component_name: description}. If None, the bundled
+    sample file (app_source.py) is used.
+    test_cases: {test_name: description}. If None, the bundled sample
+    data/test_cases.json is used.
+    """
     # Step 1: Detect requirement changes
     drift = detect_requirement_drift(
         old_requirement, new_requirement
     )
 
-    # Step 2: Load components and tests from JSON
-    
-    code_components = extract_code_components(
-        Path(__file__).parent / "app_source.py"
-    )
-      
-    test_cases = load_json("test_cases.json")
+    # Step 2: Use the supplied project data, else fall back to sample data
+    if code_components is None:
+        code_components = extract_code_components(
+            Path(__file__).parent / "app_source.py"
+        )
+
+    if test_cases is None:
+        test_cases = load_json("test_cases.json")
 
     # Step 3: Analyze impact
     new_terms = set(

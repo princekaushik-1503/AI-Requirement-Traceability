@@ -14,9 +14,19 @@ def clean_requirement(text):
     return text
 
 
+
 def extract_terms(text):
-    """Extract terms related to login, email, password and OTP."""
-    return set(re.findall(r"\b[a-zA-Z]+\b", text.lower()))
+    """Extract meaningful terms related to requirement changes."""
+    stop_words = {
+        "a", "an", "the", "and", "or", "to", "of", "in",
+        "is", "are", "was", "were", "be", "been", "being",
+        "can", "shall", "will", "using", "with", "for",
+        "user", "users", "system"
+    }
+
+    terms = set(re.findall(r"\b[a-zA-Z]+\b", text.lower()))
+    return terms - stop_words
+
 
 
 def normalize_terms(text):
